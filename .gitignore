@@ -1,0 +1,21 @@
+# CIFAR-10 is downloaded again by the notebook (about 310 MB)
+data/
+
+# over GitHub's 100 MB file limit; the notebook refits the SVM sweep if it is missing (about 10 min)
+checkpoints/q4_sweep.pkl
+
+# quick smoke-test outputs
+checkpoints_quick/
+results_quick/
+figures_quick/
+
+# LaTeX build files and the Overleaf bundle
+report/*.aux
+report/*.log
+report/*.out
+report/*.synctex.gz
+report/overleaf_upload.zip
+
+# python / jupyter
+__pycache__/
+.ipynb_checkpoints/
