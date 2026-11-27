@@ -11,7 +11,7 @@
 \usepackage{pifont}
 \usepackage{xcolor}
 \definecolor{cvprblue}{rgb}{0.21,0.49,0.74}
-\usepackage[pagebackref,breaklinks,colorlinks,allcolors=cvprblue]{hyperref}
+\usepackage[breaklinks,colorlinks,allcolors=cvprblue]{hyperref}
 \usepackage[capitalize]{cleveref}
 \crefname{section}{Sec.}{Secs.}
 \Crefname{section}{Section}{Sections}
@@ -32,6 +32,7 @@
 \def\confYear{2026}
 
 \newcommand{\tsub}[1]{\textsubscript{#1}}
+\setlength{\emergencystretch}{2em}
 
 \begin{document}
 
@@ -55,7 +56,7 @@ I study why fully connected networks do poorly on CIFAR-10 and what convolutiona
 \section{Setup and protocol}
 \label{sec:setup}
 
-\paragraph{Data and split.} CIFAR-10 \cite{krizhevsky2009cifar}, 50k training and 10k test images of size $32{\times}32{\times}3$. The official training set is split once, stratified by class, into 45{,}000 training and 5{,}000 validation images using \texttt{sklearn.model\_selection.train\_test\_split(test\_size=5000, stratify=y, random\_state=242006)}. The seed 242006 is all the digits of my roll number in order. The indices are saved in \texttt{results/split.npz}. The images are read from the HuggingFace mirror \texttt{uoft-cs/cifar10}, which contains exactly the official 50k/10k images and labels (the official tarball loader is also in the notebook).
+\paragraph{Data and split.} CIFAR-10 \cite{krizhevsky2009cifar}, 50k training and 10k test images of size $32{\times}32{\times}3$. The official training set is split once, stratified by class, into 45{,}000 training and 5{,}000 validation images with scikit-learn's \texttt{train\_test\_split} (\texttt{test\_size=5000}, \texttt{stratify=y}, \texttt{random\_state=242006}). The seed 242006 is all the digits of my roll number in order. The indices are saved in \texttt{results/split.npz}. The images are read from the HuggingFace mirror \texttt{uoft-cs/cifar10}, which contains exactly the official 50k/10k images and labels (the official tarball loader is also in the notebook).
 
 \paragraph{Rules.} The validation split is used only for model selection (epochs, hyperparameters, bottleneck size, kernel, $C$, cluster model). The official test set is evaluated once per part, after all choices are fixed. No pretrained models, external data or architecture search are used.
 
@@ -415,7 +416,7 @@ The repository (\repourl, commit \texttt{\commithash}) contains:
 \item \texttt{checkpoints/}: all trained networks and the cached clustering fits. The cached SVM sweep (\texttt{q4\_sweep.pkl}, 153\,MB) exceeds GitHub's file limit and is not committed. The notebook refits it deterministically (about 10 minutes) when it is missing. CIFAR-10 itself (\texttt{data/}) is also not committed, and the notebook downloads it.
 \item \texttt{report/}: the \LaTeX\ source of this report and the CVPR style file.
 \item \texttt{logs/}: the executed notebook from the full training run, with per-epoch logs.
-\item \texttt{requirements.txt} (environment) and \texttt{README.md}.
+\item \texttt{requirements.txt}: the environment file. \texttt{README.md}: the reproduction instructions.
 \end{itemize}
 To reproduce from scratch (about 4 hours on a 4-core CPU), delete \texttt{checkpoints/} or set \texttt{RETRAIN=True}, then run:
 {\small
