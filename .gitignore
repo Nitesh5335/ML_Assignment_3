@@ -19,3 +19,5 @@ report/overleaf_upload.zip
 # python / jupyter
 __pycache__/
 .ipynb_checkpoints/
+
+data/
